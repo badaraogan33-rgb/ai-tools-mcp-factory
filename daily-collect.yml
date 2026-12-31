@@ -1,0 +1,58 @@
+name: daily-ai-tools-mcp-collect
+
+on:
+  schedule:
+    # 08:00 KST (23:00 UTC) and 20:00 KST (11:00 UTC)
+    - cron: '0 23 * * *'
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '최대 요약 건수 (비우면 config.json 기본값 5)'
+        required: false
+        default: ''
+      dry_run:
+        description: '수집·선별만 확인 (Gemini 호출 및 저장 안 함)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run collector
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.limit }}" ]; then
+            ARGS="$ARGS --limit ${{ github.event.inputs.limit }}"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 fetch_and_draft.py $ARGS
+
+      - name: Commit drafts and state
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts/ state/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update AI tools & API/MCP digest"
+            git push
+          fi
