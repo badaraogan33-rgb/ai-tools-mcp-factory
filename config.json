@@ -1,0 +1,76 @@
+{
+  "topic": "해외·국내 새 무료 AI 도구·오픈소스 이슈 및 AI API·MCP 변경·장애 공지",
+  "audience": "AI 에이전트 운영자·에이전트홀·비개발자/1인 개발자 실무",
+  "window_hours": 48,
+  "fallback_window_hours": 120,
+  "candidate_limit": 12,
+  "draft_count": 5,
+  "max_chars": 600,
+  "models": [
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash"
+  ],
+  "hn": {
+    "min_points": 20,
+    "extra_queries": [
+      "Show HN AI open source free",
+      "MCP model context protocol release",
+      "OpenAI Anthropic Gemini API deprecated",
+      "LLM API outage breaking change"
+    ]
+  },
+  "rss": [
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "api_notice"
+    },
+    {
+      "name": "OpenAI Status",
+      "url": "https://status.openai.com/history.rss",
+      "category": "api_outage"
+    },
+    {
+      "name": "Anthropic Status",
+      "url": "https://status.anthropic.com/history.rss",
+      "category": "api_outage"
+    },
+    {
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "category": "ai_tool"
+    },
+    {
+      "name": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/feeds/posts/default?alt=rss",
+      "category": "api_notice"
+    }
+  ],
+  "github_releases": [
+    "modelcontextprotocol/modelcontextprotocol",
+    "modelcontextprotocol/python-sdk",
+    "modelcontextprotocol/typescript-sdk",
+    "openai/openai-python",
+    "anthropics/anthropic-sdk-python",
+    "googleapis/python-genai",
+    "BerriAI/litellm",
+    "ollama/ollama"
+  ],
+  "ai_keywords": [
+    "ai", "llm", "gemini", "openai", "anthropic", "claude", "gpt", "mcp",
+    "model context protocol", "open source", "open-source", "oss", "free",
+    "agent", "ollama", "litellm", "api", "sdk", "release", "deprecated",
+    "deprecation", "breaking", "outage", "incident", "rate limit", "sunset",
+    "카카오", "네이버", "구글", "공지", "중단", "변경", "오류", "장애", "무료", "오픈소스"
+  ],
+  "priority_keywords": [
+    "deprecated", "deprecation", "breaking", "outage", "incident", "degraded",
+    "sunset", "shutdown", "rate limit", "401", "403", "429", "500", "503",
+    "migration", "security", "vulnerability", "중단", "종료", "변경", "장애"
+  ],
+  "noise_keywords": [
+    "hiring", "salary", "layoff", "podcast", "funding round", "valuation"
+  ],
+  "prompt_file": "prompts/digest_ko.md"
+}
